@@ -19,23 +19,15 @@ class Trees:
             return False
         return self.data[row][col] == self.TREE
 
-    def count_squares(self) -> int:
-        result = 0
-        for row in range(self.size-1):
-            for col in range(self.size-1):
-                if self.has_tree(row,col):
-                    space = self.size - max(row, col)
-                    for i in range(1, space):
-                        if self.has_tree(row,col + i) and self.has_tree(row + i,col) and self.has_tree(row + i, col + i):
-                            result += 1
-        return result
-
-    def count_rot_squares(self) -> int:
+    def count_squares(self, allow_rotated: bool = False) -> int:
         result = 0
         for row in range(self.size-1):
             for col in range(self.size-1):
                 if self.has_tree(row, col):
-                    vspace = self.size - row
+                    if allow_rotated:
+                        vspace = self.size - row
+                    else:
+                        vspace = 1
                     hspace = self.size - col
                     for row_offset in range(0, vspace):
                         for col_offset in range(1, hspace):

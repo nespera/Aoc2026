@@ -30,12 +30,12 @@ def test_count():
     assert Trees(["#####", "#####", "#####", "#####", "#####"]).count_squares() == 30
 
 def test_rot_count():
-    assert Trees(["#...#", ".....", ".....", ".....", "#...#"]).count_rot_squares() == 1
-    assert Trees([".#...", "....#", ".....", "#....", "...#."]).count_rot_squares() == 1
-    assert Trees(["..#..", ".....", "#...#", ".....", "..#.."]).count_rot_squares() == 1
-    assert Trees(["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."]).count_rot_squares() == 1
-    assert Trees(["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"]).count_rot_squares() == 6
-    assert Trees(["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."]).count_rot_squares() == 6
-    assert Trees(["#.###", ".##.#", "##.##", ".#.#.", ".##.#"]).count_rot_squares() == 5
-    assert Trees(["#######", "#######", "#######", "#######", "#######", "#######", "#######"]).count_rot_squares() == 196
+    assert Trees(["#...#", ".....", ".....", ".....", "#...#"]).count_squares(allow_rotated=True) == 1
+    assert Trees([".#...", "....#", ".....", "#....", "...#."]).count_squares(allow_rotated=True) == 1
+    assert Trees(["..#..", ".....", "#...#", ".....", "..#.."]).count_squares(allow_rotated=True) == 1
+    assert Trees(["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."]).count_squares(allow_rotated=True) == 1
+    assert Trees(["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"]).count_squares(allow_rotated=True) == 6
+    assert Trees(["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."]).count_squares(allow_rotated=True) == 6
+    assert Trees(["#.###", ".##.#", "##.##", ".#.#.", ".##.#"]).count_squares(allow_rotated=True) == 5
+    assert Trees(["#######", "#######", "#######", "#######", "#######", "#######", "#######"]).count_squares(allow_rotated=True) == 196
 
