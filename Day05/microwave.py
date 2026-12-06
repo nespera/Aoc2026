@@ -17,8 +17,7 @@ class Microwave:
         for instruction in instructions:
             microwave = Microwave(current_value)
             microwave.apply(instruction)
-            if microwave.display not in numbers_seen:
-                Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, microwave.display)
+            Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, microwave.display)
 
 
 class Operation(ABC):
