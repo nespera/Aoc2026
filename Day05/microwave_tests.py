@@ -93,3 +93,9 @@ def test_max_4_digits():
     assert microwave.display == 8192
     microwave.apply(Star(2))
     assert microwave.display == 8192
+
+def test_infinite_traverse():
+    instructions: list[Operation] = [SimpleNumber(9), Star(9), Slash(2), Replace(1, 9), Octal(), Backspace()]
+    numbers_seen=set()
+    Microwave.traverse_no_recurse(instructions, numbers_seen=numbers_seen, next_values={0})
+    assert sum(numbers_seen) == 35332647

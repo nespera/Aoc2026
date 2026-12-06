@@ -27,6 +27,19 @@ class Microwave:
         for n in next_steps:
             Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, n)
 
+    @staticmethod
+    def traverse_no_recurse(instructions: list[Operation], numbers_seen: set[int], next_values: set[int]):
+        while next_values:
+            new_next_values = set()
+            for n in next_values:
+                for instruction in instructions:
+                    microwave = Microwave(n)
+                    microwave.apply(instruction)
+                    if microwave.display not in numbers_seen:
+                        new_next_values.add(microwave.display)
+                        numbers_seen.add(microwave.display)
+            next_values = new_next_values
+
 class Operation(ABC):
     def apply(self, microwave: Microwave) -> Microwave:
         pass
