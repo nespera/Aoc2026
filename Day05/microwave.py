@@ -11,14 +11,17 @@ class Microwave:
 
     @staticmethod
     def traverse(instructions: list[Operation], numbers_seen: set[int], depth: int, max_depth: int, current_value: int):
-        numbers_seen.add(current_value)
         if depth >= max_depth:
             return
+        next_steps: set[int] = set()
         for instruction in instructions:
             microwave = Microwave(current_value)
             microwave.apply(instruction)
-            Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, microwave.display)
-
+            if microwave.display not in numbers_seen:
+                next_steps.add(microwave.display)
+                numbers_seen.add(microwave.display)
+        for n in next_steps:
+            Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, n)
 
 class Operation(ABC):
     def apply(self, microwave: Microwave) -> Microwave:
