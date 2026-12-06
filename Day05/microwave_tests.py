@@ -79,3 +79,9 @@ def test_traverse():
     Microwave.traverse(instructions, numbers_seen=numbers_seen, depth=0, max_depth=3, current_value=0)
     assert numbers_seen == {0,1,2,4,5,8,9,11,13,36,40,49,81,89,99,119,121,143,729,819,891,999}
     assert sum(numbers_seen) == 4268
+
+def test_part1():
+    instructions: list[Operation] = [SimpleNumber(6), Star(8), SimpleNumber(9), Octal(), Backspace(), Star(9), Slash(3), Replace(0, 5), Replace(1, 9)]
+    numbers_seen=set()
+    Microwave.traverse(instructions, numbers_seen=numbers_seen, depth=0, max_depth=3, current_value=0)
+    assert sum(numbers_seen) == 29224
