@@ -1,4 +1,4 @@
-from microwave import Microwave, SimpleNumber, Star, Slash, Replace, Octal, Backspace
+from microwave import Microwave, SimpleNumber, Star, Slash, Replace, Octal, Backspace, Operation
 
 
 def test_simple_number():
@@ -33,6 +33,17 @@ def test_slash():
     microwave2.apply(Slash(7))
     assert microwave2.display == 2
 
+    microwave3 = Microwave(27)
+    assert microwave3.display == 27
+    microwave3.apply(Slash(3))
+    assert microwave3.display == 9
+    microwave3.apply(Slash(3))
+    assert microwave3.display == 3
+    microwave3.apply(Slash(3))
+    assert microwave3.display == 1
+    microwave3.apply(Slash(3))
+    assert microwave3.display == 0
+
 def test_replace():
     microwave = Microwave(101)
     assert microwave.display == 101
@@ -61,3 +72,10 @@ def test_backspace():
     assert microwave.display == 0
     microwave.apply(Backspace())
     assert microwave.display == 0
+
+def test_traverse():
+    instructions: list[Operation] = [SimpleNumber(9), Star(9), Slash(2), Replace(1, 9), Octal(), Backspace()]
+    numbers_seen=set()
+    Microwave.traverse(instructions, numbers_seen=numbers_seen, depth=0, max_depth=3, current_value=0)
+    assert numbers_seen == {0,1,2,4,5,8,9,11,13,36,40,49,81,89,99,119,121,143,729,819,891,999}
+    assert sum(numbers_seen) == 4268

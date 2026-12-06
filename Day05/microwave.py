@@ -9,6 +9,18 @@ class Microwave:
     def apply(self, operation: Operation) -> Microwave:
         return operation.apply(self)
 
+    @staticmethod
+    def traverse(instructions: list[Operation], numbers_seen: set[int], depth: int, max_depth: int, current_value: int):
+        numbers_seen.add(current_value)
+        if depth >= max_depth:
+            return
+        for instruction in instructions:
+            microwave = Microwave(current_value)
+            microwave.apply(instruction)
+            if microwave.display not in numbers_seen:
+                Microwave.traverse(instructions, numbers_seen, depth + 1, max_depth, microwave.display)
+
+
 class Operation(ABC):
     def apply(self, microwave: Microwave) -> Microwave:
         pass
