@@ -85,3 +85,11 @@ def test_part1():
     numbers_seen=set()
     Microwave.traverse(instructions, numbers_seen=numbers_seen, depth=0, max_depth=3, current_value=0)
     assert sum(numbers_seen) == 29224
+
+def test_max_4_digits():
+    microwave = Microwave(4096)
+    assert microwave.display == 4096
+    microwave.apply(Star(2))
+    assert microwave.display == 8192
+    microwave.apply(Star(2))
+    assert microwave.display == 8192

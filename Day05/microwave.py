@@ -7,7 +7,11 @@ class Microwave:
         self.display = initial_value
 
     def apply(self, operation: Operation) -> Microwave:
-        return operation.apply(self)
+        value_before = self.display
+        operation.apply(self)
+        if self.display > 9999:
+            self.display = value_before
+        return self
 
     @staticmethod
     def traverse(instructions: list[Operation], numbers_seen: set[int], depth: int, max_depth: int, current_value: int):
