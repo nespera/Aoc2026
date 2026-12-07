@@ -1,5 +1,7 @@
 import re
+from copy import deepcopy
 from dataclasses import dataclass
+from sys import remote_exec
 
 
 class InstructionLine:
@@ -37,10 +39,25 @@ class Grid:
                 self._ensure_node(source_id).connections.add(target_id)
                 self._ensure_node(target_id).connections.add(source_id)
 
+    def _remove(self, target: int):
+        if target in self.nodes:
+            del self.nodes[target]
+        for node in self.nodes:
+            if target in self.nodes[node].connections:
+                self.nodes[node].connections.remove(target)
+
+    def _connection_count(self) -> dict[int, int]:
+        return {node.value : len(node.connections) for node in self.nodes.values()}
+
     def central_node(self) -> int:
-        temp = Grid(dict(self.nodes))
-        temp.nodes.clear()
-        return 0
+        temp = Grid(deepcopy(self.nodes))
+        while len(temp.nodes) > 1:
+            connection_count = temp._connection_count()
+            minimum_connections = min(connection_count.values())
+            for cc in connection_count.keys():
+                if connection_count[cc] == minimum_connections:
+                    temp._remove(cc)
+        return list(temp.nodes.keys())[0]
 
     def _ensure_node(self, source: int) -> Node:
         if source not in self.nodes:
